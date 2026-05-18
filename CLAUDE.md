@@ -2,100 +2,105 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
+## Commands
 
-A collection of self-contained HTML slide decks about Claude Code CLI, styled in Vietnamese. No build system, framework, or external dependencies — each file opens directly in a browser.
-
-## Creating a New Slide Deck
-
-**Always start from `_template.html`** — copy it, rename it, then fill in content. Never recreate the CSS/JS from scratch. The template contains all components and the complete design system.
-
-```
-_template.html  →  copy  →  2_your_topic.html
+```bash
+npm install      # cài dependencies lần đầu
+npm run dev      # dev server tại http://localhost:3000
+npm run build    # production build
+npm run lint     # ESLint check
 ```
 
-Only two things need changing in every new deck:
-1. `<title>` tag
-2. `#brand-bar .brand-title` subtitle text
-3. Slide content inside `#slides`
+## Architecture
 
-## Design System
+Next.js 14 (App Router) + Tailwind CSS 3 + TypeScript. Mỗi slide deck là một route riêng.
 
-**Colors** (CSS variables in `_template.html`):
-| Token | Value | Use |
+```
+src/
+  app/
+    globals.css          # Tailwind base + animation classes (.slide-base, .progress-gradient, .line-prompt)
+    layout.tsx           # Root layout
+    page.tsx             # Deck đầu tiên (common-commands), client component
+  components/
+    SlideShow.tsx        # ← Client component: navigation state, keyboard events, progress bar
+    BrandBar.tsx         # Top bar với logo + subtitle
+    slides/
+      CoverSlide.tsx     # Slide bìa với logo lớn
+      CmdSlide.tsx       # Slide lệnh (số thứ tự + mô tả + terminal + tip + tags)
+      SummarySlide.tsx   # Slide tổng kết dạng grid
+    ui/
+      Terminal.tsx       # Dark terminal block — nhận lines[] HOẶC children (JSX tùy chỉnh)
+      TipBox.tsx         # Hộp tip màu xanh với icon emoji
+      Tags.tsx           # List pill tags
+      InlineCode.tsx     # <C>text</C> — inline code trong description/tip
+  data/
+    common-commands.tsx  # Dữ liệu 10 slides của deck đầu tiên
+  types/
+    slides.ts            # SlideData, CmdSlideData, TerminalLine, v.v.
+public/
+  logo_saul_coding.jpg   # Logo — cần copy file gốc vào đây khi tạo project mới
+```
+
+## Design Tokens (tailwind.config.ts)
+
+| Token Tailwind | Giá trị | Dùng cho |
 |---|---|---|
-| `--accent` | `#1a6cf0` | Blue — primary (Saul logo color) |
-| `--accent2` | `#3b8ef7` | Blue light — gradients, hover |
-| `--accent-orange` | `#d97706` | Orange — Claude Code brand |
-| `--accent-orange2` | `#f59e0b` | Orange light — progress bar end |
-| `--bg` | `#f0f4f8` | Page background |
-| `--surface` | `#ffffff` | Cards, nav, brand bar |
-| `--code-bg` | `#1a2236` | Terminal background (keep dark) |
-| `--text` | `#0f172a` | Body text |
-| `--muted` | `#5a6a82` | Secondary text, descriptions |
+| `accent` | `#1a6cf0` | Blue chính (màu logo) |
+| `accent-2` | `#3b8ef7` | Blue nhạt — gradient |
+| `accent-orange` | `#d97706` | Cam Claude Code |
+| `accent-orange-2` | `#f59e0b` | Cam nhạt — progress bar end |
+| `bg` | `#f0f4f8` | Nền trang |
+| `surface` | `#ffffff` | Card, nav, brand bar |
+| `border` | `#dde3ed` | Viền |
+| `muted` | `#5a6a82` | Text phụ |
+| `code-bg` | `#1a2236` | Nền terminal — **luôn giữ tối** |
 
-**Rule:** terminal blocks always stay dark (`--code-bg`) for contrast against the light page.
+## Tạo slide deck mới
 
-## Component Reference
-
-All components are demonstrated with working HTML in `_template.html`. Read that file when building a new slide — do not reconstruct CSS from memory.
-
-### Brand bar
-Always present at the top. Logo is `logo_saul_coding.jpg` (same directory). Change `.brand-title` text only.
-
-### `.slide-cover`
-Cover slide with large logo, badge pill, `<h1>` (use `<span>` for blue accent on one word), divider line, and subtitle `<p>`. Always the first slide (`data-index="0"`, class `active`).
-
-### `.slide-cmd`
-The main repeatable slide type for explaining a command:
-- `.cmd-header` → `.cmd-number` (integer) + `.cmd-title` (label) + `.cmd-name > code` (the command)
-- `.cmd-desc` — description paragraph; wrap inline commands in `<code>`
-- `.terminal` — terminal block (see below)
-- `.tip-box` *(optional)* — amber-tinted insight box with `.icon` emoji + text
-- `.tags` + `.tag` *(optional)* — monospace pill list of flags/keywords
-
-### `.terminal`
-Dark code block. Structure:
-```html
-<div class="terminal">
-  <div class="terminal-bar">
-    <span class="dot dot-red"></span>
-    <span class="dot dot-yellow"></span>
-    <span class="dot dot-green"></span>
-    <span class="terminal-label">terminal</span>
-  </div>
-  <div class="terminal-body">
-    <div class="line-prompt">command here</div>   <!-- prefixes $ in green -->
-    <div class="line-info">blue output</div>
-    <div class="line-out">grey output</div>
-    <div class="line-warn">yellow warning</div>
-    <div class="line-success">green success</div>
-  </div>
-</div>
+1. Tạo `src/data/<tên-deck>.tsx` — copy structure từ `common-commands.tsx`
+2. Tạo `src/app/<tên-deck>/page.tsx`:
+```tsx
+'use client'
+import SlideShow from '@/components/SlideShow'
+import { slides, subtitle } from '@/data/<tên-deck>'
+export default function Page() {
+  return <SlideShow slides={slides} subtitle={subtitle} />
+}
 ```
-Use `style="color:#4ade80"` directly on `.line-out` for inline success coloring when needed.
+3. Viết dữ liệu slides trong data file.
 
-### `.slide-two-col`
-Two-column layout for comparison or paired content:
-- `.two-col-header` → `<h2>` + `<p>`
-- `.two-col-grid` (CSS grid, 2 columns) → holds `.info-card` or `.terminal`
-- Span a terminal full-width: `style="grid-column: 1 / -1"`
+## Slide types
 
-### `.info-card`
-White card with `.card-title` (blue uppercase label) + `<p>` or `<ul>`.
-
-### `.slide-summary`
-Final recap slide. `.summary-grid` is a 4-column grid of `.summary-card` (`.card-cmd` + `.card-desc`). Add/remove cards freely — grid wraps automatically.
-
-## Navigation JS
-
-The JS at the bottom of every file is identical — copy as-is from `_template.html`. It reads `slides.length` dynamically so the only thing to keep correct is `data-index` attributes on each `<section class="slide">` (must be sequential starting from 0).
-
-## File Naming Convention
-
+### `CoverSlideData`
+```ts
+{ type: 'cover', badge, title, titleAccent, subtitle }
 ```
-1_common_commands.html   ← existing
-2_<topic>.html
-3_<topic>.html
-_template.html           ← never rename or use directly for content
+
+### `CmdSlideData`
+```ts
+{
+  type: 'cmd', number, label, command,
+  description: ReactNode,          // dùng <C>text</C> cho inline code
+  terminalLines?: TerminalLine[],  // dòng structured
+  terminalCustom?: ReactNode,      // JSX tùy chỉnh — dùng khi cần layout đặc biệt
+  terminalLabel?: string,
+  tip?: ReactNode, tipIcon?: string,
+  tags?: string[],
+}
 ```
+
+### `TerminalLine` types
+| type | màu | dùng cho |
+|---|---|---|
+| `prompt` | trắng + `$` xanh | lệnh người dùng gõ |
+| `out` | xám | output thường |
+| `info` | xanh | thông báo / progress |
+| `warn` | vàng | cảnh báo |
+| `success` | xanh lá | thành công |
+| `blank` | — | dòng trống (`<br>`) |
+
+### `SummarySlideData`
+```ts
+{ type: 'summary', title, titleAccent, subtitle, cards: { cmd, desc }[] }
+```
+Grid tự động 4 cột, thêm card thoải mái.
