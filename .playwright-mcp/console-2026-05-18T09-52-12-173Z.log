@@ -1,0 +1,12 @@
+[    1212ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://code.claude.com/cdn-cgi/rum?:0
+[    1297ms] ReferenceError: require is not defined
+    at <anonymous>:13:12
+    at m (https://code.claude.com/docs/_next/static/chunks/app/layout-ed4056c3ae834583.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:3176)
+    at https://code.claude.com/docs/_next/static/chunks/app/layout-ed4056c3ae834583.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:3990
+    at o1 (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:88955)
+    at uE (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104847)
+    at ux (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104731)
+    at uE (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104827)
+    at ux (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104731)
+    at uE (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104892)
+    at ux (https://code.claude.com/docs/_next/static/chunks/87c73c54-09e1ba5c70e60a51.js?dpl=dpl_Do7PxPs11o29PwbVjDMdy8jVRBE5:1:104731)

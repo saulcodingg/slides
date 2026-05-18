@@ -48,6 +48,17 @@ export const slides: SlideData[] = [
             <div className="text-[#8899b0]">Nên /compact ngay</div>
           </div>
         </div>
+        <div className="mt-4 pt-3 border-t border-[#1e3a5f] flex items-center gap-2 text-[13px]">
+          <span className="text-[#5a6a82]">📖 Hướng dẫn &amp; code cài đặt:</span>
+          <a
+            href="https://code.claude.com/docs/en/statusline"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#60a5fa] hover:text-[#93c5fd] underline underline-offset-2 transition-colors"
+          >
+            code.claude.com/docs/en/statusline
+          </a>
+        </div>
       </div>
     ),
     tip: <>Đừng chờ đến khi Claude hành động lạ mới để ý. Statusline cho bạn kiểm soát chủ động — dùng <strong>/compact</strong> khi thấy vượt 70%.</>,
@@ -136,16 +147,29 @@ export const slides: SlideData[] = [
       thay vì phải đọc toàn bộ file để suy đoán. Khi bật LSP, Claude nhận diagnostics trực tiếp từ IDE
       và chỉ tập trung vào đúng vùng code cần sửa.
     </>,
-    terminalLines: [
-      { type: 'info',    text: 'LSP connected: TypeScript Language Server' },
-      { type: 'blank' },
-      { type: 'out',     text: '> Fix the TypeScript errors' },
-      { type: 'info',    text: 'Reading diagnostics from LSP...' },
-      { type: 'warn',    text: '  ✗ src/auth.ts:42 — Type "string" not assignable to "User"' },
-      { type: 'warn',    text: '  ✗ src/auth.ts:67 — Property "id" does not exist' },
-      { type: 'out',     text: 'Fixing 2 errors at lines 42, 67...' },
-      { type: 'success', text: '✓  Fixed — 0 errors remaining' },
-    ],
+    terminalCustom: (
+      <div className="text-[16px] leading-[1.9] font-mono">
+        <div className="text-[#60a5fa] pl-4">LSP connected: TypeScript Language Server</div>
+        <br />
+        <div className="text-[#8899b0] pl-4">&gt; Fix the TypeScript errors</div>
+        <div className="text-[#60a5fa] pl-4">Reading diagnostics from LSP...</div>
+        <div className="text-[#fbbf24] pl-4">  ✗ src/auth.ts:42 — Type &quot;string&quot; not assignable to &quot;User&quot;</div>
+        <div className="text-[#fbbf24] pl-4">  ✗ src/auth.ts:67 — Property &quot;id&quot; does not exist</div>
+        <div className="text-[#8899b0] pl-4">Fixing 2 errors at lines 42, 67...</div>
+        <div className="text-[#4ade80] pl-4">✓  Fixed — 0 errors remaining</div>
+        <div className="mt-4 pt-3 border-t border-[#1e3a5f] flex items-center gap-2 text-[13px]">
+          <span className="text-[#5a6a82]">📖 Hướng dẫn cài đặt:</span>
+          <a
+            href="https://code.claude.com/docs/en/discover-plugins#code-intelligence"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#60a5fa] hover:text-[#93c5fd] underline underline-offset-2 transition-colors"
+          >
+            code.claude.com/docs/en/discover-plugins#code-intelligence
+          </a>
+        </div>
+      </div>
+    ),
     tip: <>Không có LSP, Claude có thể đọc 5–10 file để suy ra lỗi. Với LSP, chỉ cần 1 lần gọi diagnostics — tiết kiệm đáng kể token.</>,
     tipIcon: '🔬',
     tags: ['IDE extension', 'diagnostics', 'VS Code / JetBrains'],
