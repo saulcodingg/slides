@@ -5,7 +5,13 @@
       "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\PC\\\\Desktop\\\\Runs\\\\slides\\\\.claude\" -Recurse | Format-Table FullName, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"Directory\"}else{\"File\"}}} -AutoSize)",
       "Bash(Copy-Item *)",
       "Bash(npm install *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_console_messages",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "PowerShell(Get-Content *)",
+      "Read(//tmp/**)",
+      "mcp__plugin_playwright_playwright__browser_click"
     ]
   }
 }
