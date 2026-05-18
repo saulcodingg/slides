@@ -1,5 +1,6 @@
 import type { SlideData } from '@/types/slides'
 import { C } from '@/components/ui/InlineCode'
+import ContextWindowViz from '@/components/slides/ContextWindowViz'
 
 export const subtitle = 'Claude Code CLI · Hướng dẫn nhanh'
 
@@ -56,23 +57,12 @@ export const slides: SlideData[] = [
     label: 'Khái niệm',
     command: 'Context Window',
     description: <>
-      <strong style={{ color: '#0f172a' }}>Context window</strong> là giới hạn "bộ nhớ làm việc" của Claude trong một session —
-      tất cả những gì Claude có thể đọc và sử dụng để trả lời bạn.
-      Đơn vị đo là <strong style={{ color: '#0f172a' }}>token</strong> (~¾ từ tiếng Anh hoặc ~1–2 ký tự tiếng Việt).
+      <strong style={{ color: '#0f172a' }}>Context window</strong> là "bộ nhớ làm việc" của Claude trong một session —
+      mọi thứ Claude có thể đọc và sử dụng đều phải nằm trong đây.
+      Khi đầy, Claude bắt đầu <strong style={{ color: '#0f172a' }}>quên thông tin cũ nhất</strong> theo cơ chế cửa sổ trượt.
     </>,
-    terminalCustom: (
-      <div className="text-[15px] leading-[1.9] font-mono">
-        <div className="text-[#5a6a82]">┌─── Context Window (200,000 tokens) ──────────────────┐</div>
-        <div className="text-[#5a6a82]">│                                                      │</div>
-        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">📄 System prompt</span> <span className="text-[#5a6a82]">(CLAUDE.md)</span>    <span className="text-[#fbbf24]">~  2k tokens</span>  │</div>
-        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">💬 Lịch sử hội thoại</span>                <span className="text-[#fbbf24]">~ 80k tokens</span>  │</div>
-        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">📁 File đã đọc / tool results</span>       <span className="text-[#fbbf24]">~ 70k tokens</span>  │</div>
-        <div className="text-[#5a6a82]">│                                                      │</div>
-        <div className="text-[#e2e8f0]">│  <span className="text-[#4ade80]">✦ Còn trống</span>                         <span className="text-[#4ade80]">~ 48k tokens</span>  │</div>
-        <div className="text-[#5a6a82]">└──────────────────────────────────────────────────────┘</div>
-      </div>
-    ),
-    tip: <>Khi context window đầy, Claude bắt đầu "quên" thông tin cũ nhất. Dùng <strong>/compact</strong> để tóm tắt và giải phóng không gian, hoặc <strong>/clear</strong> để bắt đầu lại hoàn toàn.</>,
+    terminalCustom: <ContextWindowViz />,
+    tip: <>Dùng <strong>/compact</strong> để tóm tắt lịch sử và giải phóng không gian, hoặc <strong>/clear</strong> để bắt đầu lại hoàn toàn.</>,
     tipIcon: '⚠️',
   },
 
