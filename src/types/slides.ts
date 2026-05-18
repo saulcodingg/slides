@@ -17,7 +17,7 @@ export interface CoverSlideData {
 
 export interface CmdSlideData {
   type: 'cmd'
-  number: number
+  number: ReactNode
   label: string
   command: string
   description: ReactNode

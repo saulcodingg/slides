@@ -3,6 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Saul Coding – Slides',
+  icons: { icon: '/logo_saul_coding.jpg' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

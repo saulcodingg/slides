@@ -10,10 +10,73 @@ export const slides: SlideData[] = [
     badge: 'Claude Code CLI',
     title: 'Các Lệnh',
     titleAccent: 'Thường Dùng',
-    subtitle: 'Hướng dẫn nhanh 8 câu lệnh cốt lõi giúp bạn làm việc hiệu quả hơn với Claude Code mỗi ngày.',
+    subtitle: '2 khái niệm nền tảng + 8 câu lệnh cốt lõi giúp bạn làm chủ Claude Code từ ngày đầu tiên.',
   },
 
-  // ── Slide 1: claude ──────────────────────────────────────────────
+  // ── Slide 1: Session ─────────────────────────────────────────────
+  {
+    type: 'cmd',
+    number: '💬',
+    label: 'Khái niệm',
+    command: 'Session',
+    description: <>
+      Một <strong style={{ color: '#0f172a' }}>session</strong> là một cuộc hội thoại với Claude —
+      giống như khi bạn mở một tab chat mới trên Claude.ai. Session bắt đầu khi bạn chạy <C>claude</C> và
+      kết thúc khi bạn thoát. Trong cùng một session, Claude nhớ toàn bộ ngữ cảnh cuộc trò chuyện.
+    </>,
+    terminalCustom: (
+      <div className="text-[15px] leading-[1.8]">
+        <div className="text-[#5a6a82] mb-3">── So sánh với Claude.ai ────────────────────</div>
+        <div className="grid grid-cols-2 gap-6">
+          <div>
+            <div className="text-[#60a5fa] mb-1">Claude.ai (Web / Desktop)</div>
+            <div className="text-[#8899b0]">📌 Mở tab chat mới</div>
+            <div className="text-[#8899b0]">💬 Nhắn tin qua lại</div>
+            <div className="text-[#8899b0]">🧠 Claude nhớ ngữ cảnh</div>
+            <div className="text-[#8899b0]">❌ Đóng tab → hết session</div>
+          </div>
+          <div>
+            <div className="text-[#4ade80] mb-1">Claude Code (CLI)</div>
+            <div className="text-[#e2e8f0] line-prompt">claude</div>
+            <div className="text-[#8899b0] pl-4">Giao task, đọc/sửa file...</div>
+            <div className="text-[#8899b0] pl-4">Claude nhớ ngữ cảnh</div>
+            <div className="text-[#8899b0] pl-4">Ctrl+C → hết session</div>
+          </div>
+        </div>
+      </div>
+    ),
+    tip: <>Một session = một "luồng làm việc". Khi chuyển sang task không liên quan, nên dùng <strong>/clear</strong> hoặc mở session mới để tránh nhiễu ngữ cảnh.</>,
+    tipIcon: '💡',
+  },
+
+  // ── Slide 2: Context Window ───────────────────────────────────────
+  {
+    type: 'cmd',
+    number: '🧠',
+    label: 'Khái niệm',
+    command: 'Context Window',
+    description: <>
+      <strong style={{ color: '#0f172a' }}>Context window</strong> là giới hạn "bộ nhớ làm việc" của Claude trong một session —
+      tất cả những gì Claude có thể đọc và sử dụng để trả lời bạn.
+      Đơn vị đo là <strong style={{ color: '#0f172a' }}>token</strong> (~¾ từ tiếng Anh hoặc ~1–2 ký tự tiếng Việt).
+    </>,
+    terminalCustom: (
+      <div className="text-[15px] leading-[1.9] font-mono">
+        <div className="text-[#5a6a82]">┌─── Context Window (200,000 tokens) ──────────────────┐</div>
+        <div className="text-[#5a6a82]">│                                                      │</div>
+        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">📄 System prompt</span> <span className="text-[#5a6a82]">(CLAUDE.md)</span>    <span className="text-[#fbbf24]">~  2k tokens</span>  │</div>
+        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">💬 Lịch sử hội thoại</span>                <span className="text-[#fbbf24]">~ 80k tokens</span>  │</div>
+        <div className="text-[#e2e8f0]">│  <span className="text-[#60a5fa]">📁 File đã đọc / tool results</span>       <span className="text-[#fbbf24]">~ 70k tokens</span>  │</div>
+        <div className="text-[#5a6a82]">│                                                      │</div>
+        <div className="text-[#e2e8f0]">│  <span className="text-[#4ade80]">✦ Còn trống</span>                         <span className="text-[#4ade80]">~ 48k tokens</span>  │</div>
+        <div className="text-[#5a6a82]">└──────────────────────────────────────────────────────┘</div>
+      </div>
+    ),
+    tip: <>Khi context window đầy, Claude bắt đầu "quên" thông tin cũ nhất. Dùng <strong>/compact</strong> để tóm tắt và giải phóng không gian, hoặc <strong>/clear</strong> để bắt đầu lại hoàn toàn.</>,
+    tipIcon: '⚠️',
+  },
+
+  // ── Slide 3: claude ──────────────────────────────────────────────
   {
     type: 'cmd',
     number: 1,
