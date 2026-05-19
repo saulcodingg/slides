@@ -1,0 +1,209 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - img "Saul Coding" [ref=e5]
+      - generic [ref=e6]: Saul Coding
+      - generic [ref=e8]: Claude Code CLI · Tối Ưu Token
+    - generic [ref=e9]:
+      - generic:
+        - generic:
+          - img "Saul Coding"
+          - generic: Claude Code CLI
+          - heading "Tối Ưu Token" [level=1]:
+            - text: Tối Ưu
+            - text: Token
+          - paragraph: 4 kỹ thuật giúp bạn kiểm soát chi phí và giữ Claude hoạt động hiệu quả hơn trong mọi phiên làm việc.
+      - generic:
+        - generic:
+          - generic:
+            - generic: "1"
+            - generic:
+              - generic: Theo Dõi Thời Gian Thực
+              - generic: Statusline
+          - paragraph:
+            - strong: Statusline
+            - text: hiển thị mức sử dụng context window ngay trên thanh trạng thái — giúp bạn nhìn thấy token đang tiêu thụ đến đâu trước khi Claude bắt đầu "quên" thông tin cũ. Bật bằng lệnh
+            - code: /status
+            - text: hoặc cấu hình trong settings.
+          - generic:
+            - generic:
+              - generic: terminal
+            - generic:
+              - generic:
+                - generic: ── Statusline trong phiên làm việc ─────────
+                - generic:
+                  - generic:
+                    - generic: Claude Code
+                    - generic: main · src/auth.ts
+                    - generic: "Context: 62% ████████░░░░░"
+                - generic:
+                  - generic:
+                    - generic: 0–60%
+                    - generic: Bình thường
+                  - generic:
+                    - generic: 60–85%
+                    - generic: Cân nhắc /compact
+                  - generic:
+                    - generic: 85%+
+                    - generic: Nên /compact ngay
+                - generic:
+                  - generic: "📖 Hướng dẫn & code cài đặt:"
+                  - link "code.claude.com/docs/en/statusline":
+                    - /url: https://code.claude.com/docs/en/statusline
+          - generic:
+            - generic: 📊
+            - generic:
+              - text: Đừng chờ đến khi Claude hành động lạ mới để ý. Statusline cho bạn kiểm soát chủ động — dùng
+              - strong: /compact
+              - text: khi thấy vượt 70%.
+          - generic:
+            - generic: /status
+            - generic: /compact
+            - generic: context window
+      - generic:
+        - generic:
+          - generic:
+            - generic: "2"
+            - generic:
+              - generic: Chọn Đúng Model
+              - generic: Shift + Tab
+          - paragraph:
+            - text: Nhấn
+            - code: Shift + Tab
+            - text: để chuyển sang chế độ
+            - strong: Plan
+            - text: trước khi giao task lớn — Claude chỉ lên kế hoạch, không thực thi. Bạn xem xét phạm vi công việc và quyết định có cần dùng model mạnh hơn hay không, tránh tiêu token vào hướng sai.
+          - generic:
+            - generic:
+              - generic: terminal
+            - generic:
+              - generic:
+                - generic: ── Chọn model theo độ phức tạp ─────────────
+                - generic:
+                  - generic:
+                    - generic: Haiku 4.5
+                    - generic: Câu hỏi nhanh, giải thích code đơn giản
+                  - generic:
+                    - generic: Sonnet 4.6
+                    - generic: Task hàng ngày — refactor, debug, viết test
+                  - generic:
+                    - generic: Opus 4.7
+                    - generic: Kiến trúc phức tạp, reasoning nhiều bước
+                - generic: ── Đổi model từ terminal ────────────────────
+                - generic: $ claude --model claude-haiku-4-5
+          - generic:
+            - generic: ⚡
+            - generic:
+              - text: Dùng
+              - strong: Plan mode
+              - text: (⇧ Tab) để ước lượng scope trước. Nếu task nhỏ, xuống Haiku tiết kiệm gấp 10× token so với Opus.
+          - generic:
+            - generic: "--model"
+            - generic: plan mode
+            - generic: haiku / sonnet / opus
+      - generic:
+        - generic:
+          - generic:
+            - generic: "3"
+            - generic:
+              - generic: Chỉ Định File Chính Xác
+              - generic: "@ Reference"
+          - paragraph:
+            - text: Dùng
+            - code: "@filename"
+            - text: để chỉ Claude đọc đúng file cần thiết thay vì để Claude tự khám phá codebase. Mỗi file Claude tự đọc thêm đều tốn token —
+            - code: "@"
+            - text: giúp bạn kiểm soát chính xác ngữ cảnh nào được nạp vào.
+          - generic:
+            - generic:
+              - generic: terminal
+            - generic:
+              - generic:
+                - generic: ── So sánh cách dùng ───────────────────────
+                - generic:
+                  - generic:
+                    - generic: ✗ Để Claude tự tìm (tốn token)
+                    - generic: $ Fix the auth bug
+                    - generic: → Claude đọc 12 files để tìm bug
+                  - generic:
+                    - generic: ✓ Chỉ định rõ (tiết kiệm token)
+                    - generic: $ Fix the auth bug in @src/auth/login.ts
+                    - generic: → Claude chỉ đọc 1 file cần thiết
+                - generic: "Hỗ trợ: @file.ts · @src/folder/ · @URL"
+          - generic:
+            - generic: 🎯
+            - generic:
+              - text: Càng chính xác về file và function, Claude càng ít phải "mò". Đặt tên file rõ ràng, dùng
+              - strong: "@"
+              - text: thường xuyên.
+          - generic:
+            - generic: "@file"
+            - generic: "@folder"
+            - generic: "@url"
+      - generic [ref=e148]:
+        - generic [ref=e149]:
+          - generic [ref=e150]: "4"
+          - generic [ref=e151]:
+            - generic [ref=e152]: Chẩn Đoán Chính Xác
+            - generic [ref=e153]: LSP Integration
+        - paragraph [ref=e154]:
+          - strong [ref=e155]: Language Server Protocol
+          - text: cho Claude biết chính xác lỗi nào, ở dòng nào — thay vì phải đọc toàn bộ file để suy đoán. Khi bật LSP, Claude nhận diagnostics trực tiếp từ IDE và chỉ tập trung vào đúng vùng code cần sửa.
+        - generic [ref=e156]:
+          - generic [ref=e161]: terminal
+          - generic [ref=e163]:
+            - generic [ref=e164]: "LSP connected: TypeScript Language Server"
+            - generic [ref=e165]: "> Fix the TypeScript errors"
+            - generic [ref=e166]: Reading diagnostics from LSP...
+            - generic [ref=e167]: ✗ src/auth.ts:42 — Type "string" not assignable to "User"
+            - generic [ref=e168]: ✗ src/auth.ts:67 — Property "id" does not exist
+            - generic [ref=e169]: Fixing 2 errors at lines 42, 67...
+            - generic [ref=e170]: ✓ Fixed — 0 errors remaining
+            - generic [ref=e171]:
+              - generic [ref=e172]:
+                - generic [ref=e173]: "📖 Hướng dẫn cài đặt:"
+                - link "code.claude.com/docs/en/discover-plugins#code-intelligence" [ref=e174] [cursor=pointer]:
+                  - /url: https://code.claude.com/docs/en/discover-plugins#code-intelligence
+              - generic [ref=e175]:
+                - generic [ref=e176]: "🔌 Plugins:"
+                - link "claude.com/plugins#plugins" [ref=e177] [cursor=pointer]:
+                  - /url: https://claude.com/plugins#plugins
+        - generic [ref=e178]:
+          - generic [ref=e179]: 🔬
+          - generic [ref=e180]: Không có LSP, Claude có thể đọc 5–10 file để suy ra lỗi. Với LSP, chỉ cần 1 lần gọi diagnostics — tiết kiệm đáng kể token.
+        - generic [ref=e181]:
+          - generic [ref=e182]: IDE extension
+          - generic [ref=e183]: diagnostics
+          - generic [ref=e184]: VS Code / JetBrains
+      - generic:
+        - generic:
+          - heading "Tối Ưu 4 Kỹ Thuật" [level=2]
+          - paragraph: Áp dụng đồng thời 4 kỹ thuật này, bạn sẽ giảm đáng kể token tiêu thụ và giữ Claude tập trung hơn.
+          - generic:
+            - generic:
+              - generic: Statusline
+              - generic: Theo dõi context window thời gian thực
+            - generic:
+              - generic: /compact
+              - generic: Tóm tắt chủ động trước khi đầy 85%
+            - generic:
+              - generic: Shift + Tab
+              - generic: Plan mode — xem trước scope, chọn đúng model
+            - generic:
+              - generic: "--model haiku"
+              - generic: Dùng model nhẹ cho task đơn giản
+            - generic:
+              - generic: "@file"
+              - generic: Chỉ định chính xác file cần đọc
+            - generic:
+              - generic: LSP
+              - generic: Diagnostics trực tiếp, không đọc thừa file
+    - navigation [ref=e17]:
+      - button "← Trước" [ref=e18] [cursor=pointer]
+      - generic [ref=e19]: 5 / 6
+      - button "Tổng kết →" [active] [ref=e185] [cursor=pointer]
+    - generic [ref=e21]:
+      - generic [ref=e22]: ←
+      - generic [ref=e23]: →
+      - generic [ref=e24]: để điều hướng
+  - alert [ref=e25]

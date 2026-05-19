@@ -149,24 +149,37 @@ export const slides: SlideData[] = [
     </>,
     terminalCustom: (
       <div className="text-[16px] leading-[1.9] font-mono">
-        <div className="text-[#60a5fa] pl-4">LSP connected: TypeScript Language Server</div>
+        <div className="text-[#60a5fa] pl-4">LSP connected: Pylance (Python Language Server)</div>
         <br />
-        <div className="text-[#8899b0] pl-4">&gt; Fix the TypeScript errors</div>
+        <div className="text-[#8899b0] pl-4">&gt; Fix the Python errors</div>
         <div className="text-[#60a5fa] pl-4">Reading diagnostics from LSP...</div>
-        <div className="text-[#fbbf24] pl-4">  ✗ src/auth.ts:42 — Type &quot;string&quot; not assignable to &quot;User&quot;</div>
-        <div className="text-[#fbbf24] pl-4">  ✗ src/auth.ts:67 — Property &quot;id&quot; does not exist</div>
-        <div className="text-[#8899b0] pl-4">Fixing 2 errors at lines 42, 67...</div>
+        <div className="text-[#fbbf24] pl-4">  ✗ auth.py:31 — Argument of type &quot;str&quot; cannot be assigned to &quot;User&quot;</div>
+        <div className="text-[#fbbf24] pl-4">  ✗ auth.py:58 — &quot;id&quot; is not a known attribute of &quot;None&quot;</div>
+        <div className="text-[#8899b0] pl-4">Fixing 2 errors at lines 31, 58...</div>
         <div className="text-[#4ade80] pl-4">✓  Fixed — 0 errors remaining</div>
-        <div className="mt-4 pt-3 border-t border-[#1e3a5f] flex items-center gap-2 text-[13px]">
-          <span className="text-[#5a6a82]">📖 Hướng dẫn cài đặt:</span>
-          <a
-            href="https://code.claude.com/docs/en/discover-plugins#code-intelligence"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#60a5fa] hover:text-[#93c5fd] underline underline-offset-2 transition-colors"
-          >
-            code.claude.com/docs/en/discover-plugins#code-intelligence
-          </a>
+        <div className="mt-4 pt-3 border-t border-[#1e3a5f] flex flex-col gap-1.5 text-[13px]">
+          <div className="flex items-center gap-2">
+            <span className="text-[#5a6a82]">📖 Đọc thêm về LSP:</span>
+            <a
+              href="https://code.claude.com/docs/en/discover-plugins#code-intelligence"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#60a5fa] hover:text-[#93c5fd] underline underline-offset-2 transition-colors"
+            >
+              code.claude.com/docs/en/discover-plugins#code-intelligence
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[#5a6a82]">🔌 Hướng dẫn cài đặt:</span>
+            <a
+              href="https://claude.com/plugins#plugins"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#60a5fa] hover:text-[#93c5fd] underline underline-offset-2 transition-colors"
+            >
+              claude.com/plugins#plugins
+            </a>
+          </div>
         </div>
       </div>
     ),
